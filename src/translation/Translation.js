@@ -157,6 +157,7 @@ function Translation() {
             order_management: "Order Management",
             order_management_description: "Create new order and view its status",
             cart: "Cart",
+            location: "Location",
         },
         ar: {
             procedures: "الإجراءات",
@@ -317,6 +318,7 @@ function Translation() {
             order_management: "إدارة الطب",
             order_management_description: "إنشاء طلب جديد والاطلاع على حالة الطلب",
             cart: "السلة",
+            location: "الموقع",
         }
     };
 }

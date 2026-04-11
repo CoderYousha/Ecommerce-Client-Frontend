@@ -22,7 +22,7 @@ function Login() {
     const checkLogin = async () => {
         let result = await CheckLogin(host);
         if (result) {
-            navigate('/profile');
+            navigate('/main');
         } else {
             setGetWait(false);
         }
@@ -40,7 +40,7 @@ function Login() {
         if (result.status === 200) {
             localStorage.setItem('token', result.data.data.token);
             localStorage.setItem('language', result.data.data.user.language);
-            navigate('/profile');
+            navigate('/main');
         } else if (result.status === 400) {
             setSnackBar('error', result.data.error)
         } else if (result.status === 422) {
