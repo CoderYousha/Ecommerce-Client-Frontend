@@ -158,6 +158,10 @@ function Translation() {
             order_management_description: "Create new order and view its status",
             cart: "Cart",
             location: "Location",
+            favorite: "Favorite",
+            added_favorite: "Added to Favorite",
+            removed_favorite: "Removed from Favorite",
+            home: "Main Page",
         },
         ar: {
             procedures: "الإجراءات",
@@ -319,6 +323,10 @@ function Translation() {
             order_management_description: "إنشاء طلب جديد والاطلاع على حالة الطلب",
             cart: "السلة",
             location: "الموقع",
+            favorite: "المفضلة",
+            added_favorite: "تمت الإضافة إلى المفضلة",
+            removed_favorite: "تمت الإزالة من المفضلة",
+            home: "الصفحة الرئيسية",
         }
     };
 }

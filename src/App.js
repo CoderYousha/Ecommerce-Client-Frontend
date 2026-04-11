@@ -15,6 +15,7 @@ import { getToken, onMessage } from 'firebase/messaging';
 import { messaging } from './firebase';
 import CheckLogin from './services/CheckLogin';
 import Header from './components/Header';
+import FavoriteRoutes from './routes/FavoriteRoutes';
 
 function App() {
   const { language, host } = useConstants();
@@ -24,47 +25,47 @@ function App() {
 
 
 
-  useEffect(() => {
-    const checkLogin = async () => {
-      let result = await CheckLogin(host);
-      if (result) {
-        return true;
-      } else {
-        return false;
-      }
-    }
+  // useEffect(() => {
+  //   const checkLogin = async () => {
+  //     let result = await CheckLogin(host);
+  //     if (result) {
+  //       return true;
+  //     } else {
+  //       return false;
+  //     }
+  //   }
 
-    if (checkLogin) {
-      Notification.requestPermission().then((permission) => {
-        if (permission === "granted") {
-          getToken(messaging, {
-            vapidKey: "BCnjtpIPkpBfcpp5AyGGSkOHTRLEA-p5qQpJob1FdHjiKP1GYZRQDM1WtAh6twgwp3N6sZB_NoOtg90Cq0N3x9M",
-          }).then((currentToken) => {
-            if (currentToken) {
-              console.log("FCM Token:", currentToken);
+  //   if (checkLogin) {
+  //     Notification.requestPermission().then((permission) => {
+  //       if (permission === "granted") {
+  //         getToken(messaging, {
+  //           vapidKey: "BCnjtpIPkpBfcpp5AyGGSkOHTRLEA-p5qQpJob1FdHjiKP1GYZRQDM1WtAh6twgwp3N6sZB_NoOtg90Cq0N3x9M",
+  //         }).then((currentToken) => {
+  //           if (currentToken) {
+  //             console.log("FCM Token:", currentToken);
 
-              // Send Token to Laravel
-              fetch(`${host}/client/notifications`, {
-                method: "POST",
-                headers: {
-                  "Content-Type": "application/json",
-                  "Authorization": "Bearer " + localStorage.getItem('token')
-                },
-                body: JSON.stringify({ fcm_token: currentToken }),
-              });
-            }
-          });
-        }
-      });
+  //             // Send Token to Laravel
+  //             fetch(`${host}/client/notifications`, {
+  //               method: "POST",
+  //               headers: {
+  //                 "Content-Type": "application/json",
+  //                 "Authorization": "Bearer " + localStorage.getItem('token')
+  //               },
+  //               body: JSON.stringify({ fcm_token: currentToken }),
+  //             });
+  //           }
+  //         });
+  //       }
+  //     });
 
-      // Recieve Notifications When Opening Website
-      onMessage(messaging, (payload) => {
-        console.log("Message received in foreground:", payload);
-        alert(payload.notification.title + " - " + payload.notification.body);
-      });
+  //     // Recieve Notifications When Opening Website
+  //     onMessage(messaging, (payload) => {
+  //       console.log("Message received in foreground:", payload);
+  //       alert(payload.notification.title + " - " + payload.notification.body);
+  //     });
 
-    }
-  }, []);
+  //   }
+  // }, []);
 
   return (
     <main>
@@ -85,6 +86,11 @@ function App() {
               {
                 HomeRoutes().map((route, index) =>
                   <Route key={index} path={route.path} element={<AuthProvider>{route.element}</AuthProvider>} />
+                )
+              }
+              {
+                FavoriteRoutes().map((route, index) =>
+                  <Route key={index} path={route.path} element={<AuthProvider><Header />{route.element}</AuthProvider>} />
                 )
               }
             </Routes>

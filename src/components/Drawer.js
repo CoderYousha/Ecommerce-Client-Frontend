@@ -14,9 +14,16 @@ import { faLock } from '@fortawesome/free-solid-svg-icons';
 import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 import InboxOutlinedIcon from '@mui/icons-material/InboxOutlined';
+import FavoriteBorderOutlinedIcon from '@mui/icons-material/FavoriteBorderOutlined';
+import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
+import { useIntl } from 'react-intl';
+import LogoutPopup from '../popup/Logout';
+import { usePopups } from '../hooks/UsePopups';
 
 export default function SwipeableTemporaryDrawer() {
      const navigate = useNavigate();
+     const intl = useIntl();
+     const { setPopup } = usePopups();
 
      const items1 = [
           {
@@ -33,6 +40,16 @@ export default function SwipeableTemporaryDrawer() {
                "text": "orders",
                "icon": <InboxOutlinedIcon className='text-purple-500' icon={faLock} />,
                "path": "/orders"
+          },
+          {
+               "text": "favorite",
+               "icon": <FavoriteBorderOutlinedIcon className='text-purple-500' icon={faLock} />,
+               "path": "/favorites"
+          },
+          {
+               "text": "home",
+               "icon": <HomeOutlinedIcon className='text-purple-500' icon={faLock} />,
+               "path": "/main"
           },
      ];
 
@@ -66,7 +83,7 @@ export default function SwipeableTemporaryDrawer() {
                                         <ListItemIcon>
                                              {item.icon}
                                         </ListItemIcon>
-                                        <ListItemText primary={item.text} />
+                                        <ListItemText primary={intl.formatMessage({ id: item.text })} />
                                    </ListItemButton>
                               </ListItem>
                          )
@@ -74,7 +91,7 @@ export default function SwipeableTemporaryDrawer() {
                </List>
                <List>
                     <ListItem disablePadding>
-                         <ListItemButton>
+                         <ListItemButton onClick={() => setPopup('logout', 'flex')}>
                               <ListItemIcon>
                                    <LogoutIcon className='text-purple-500' />
                               </ListItemIcon>
@@ -98,6 +115,10 @@ export default function SwipeableTemporaryDrawer() {
                          {list("left")}
                     </SwipeableDrawer>
                </React.Fragment>
+
+               <Box id="logout" className="w-screen h-screen fixed top-0 bg-gray-200 bg-opacity-5 hidden justify-center items-center max-sm:left-0" sx={{ zIndex: 1000 }}>
+                    <LogoutPopup onClickCancel={() => setPopup('logout', 'none')} />
+               </Box>
           </div>
      );
 }
