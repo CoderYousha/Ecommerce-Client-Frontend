@@ -75,9 +75,9 @@ function Header({ setSearch, searchInput = false }) {
                 </Box>
             }
 
-                    <Box id="logouts" className="w-screen h-screen fixed top-0 bg-gray-200 bg-opacity-5 hidden justify-center items-center max-sm:left-0" sx={{ zIndex: 1000 }}>
-                        <LogoutPopup onClickCancel={() => setPopup('logouts', 'none')} />
-                    </Box>
+            <Box id="logouts" className="w-screen h-screen fixed top-0 bg-gray-200 bg-opacity-5 hidden justify-center items-center max-sm:left-0" sx={{ zIndex: 1000 }}>
+                <LogoutPopup onClickCancel={() => setPopup('logouts', 'none')} />
+            </Box>
         </>
     );
 }

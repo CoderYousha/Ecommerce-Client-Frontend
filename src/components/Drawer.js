@@ -19,6 +19,7 @@ import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
 import { useIntl } from 'react-intl';
 import LogoutPopup from '../popup/Logout';
 import { usePopups } from '../hooks/UsePopups';
+import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
 
 export default function SwipeableTemporaryDrawer() {
      const navigate = useNavigate();
@@ -27,9 +28,19 @@ export default function SwipeableTemporaryDrawer() {
 
      const items1 = [
           {
+               "text": "home",
+               "icon": <HomeOutlinedIcon className='text-purple-500' icon={faLock} />,
+               "path": "/main"
+          },
+          {
                "text": "Profile",
                "icon": <AccountCircleOutlinedIcon className='text-purple-500' />,
                "path": "/profile"
+          },
+          {
+               "text": "location",
+               "icon": <LocationOnOutlinedIcon className='text-purple-500' />,
+               "path": "/location"
           },
           {
                "text": "cart",
@@ -44,12 +55,7 @@ export default function SwipeableTemporaryDrawer() {
           {
                "text": "favorite",
                "icon": <FavoriteBorderOutlinedIcon className='text-purple-500' icon={faLock} />,
-               "path": "/favorites"
-          },
-          {
-               "text": "home",
-               "icon": <HomeOutlinedIcon className='text-purple-500' icon={faLock} />,
-               "path": "/main"
+               "path": "/favorite"
           },
      ];
 

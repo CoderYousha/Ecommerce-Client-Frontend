@@ -162,6 +162,8 @@ function Translation() {
             added_favorite: "Added to Favorite",
             removed_favorite: "Removed from Favorite",
             home: "Main Page",
+            add_cart: "Add to Cart",
+            added_success: "Added Successfully",
         },
         ar: {
             procedures: "الإجراءات",
@@ -327,6 +329,8 @@ function Translation() {
             added_favorite: "تمت الإضافة إلى المفضلة",
             removed_favorite: "تمت الإزالة من المفضلة",
             home: "الصفحة الرئيسية",
+            add_cart: "إضافة إلى السلة",
+            added_success: "تمت الإضافة بنجاح",
         }
     };
 }

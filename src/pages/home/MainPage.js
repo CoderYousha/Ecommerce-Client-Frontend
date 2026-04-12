@@ -13,6 +13,7 @@ import { useSearch } from "../../hooks/UseSearch";
 import SnackbarAlert from "../../components/SnackBar";
 import useSnackBar from "../../hooks/UseSnackBar";
 import { FormattedMessage } from "react-intl";
+import { useNavigate } from "react-router-dom";
 
 function MainPage() {
     const { wait } = useContext(AuthContext);
@@ -28,6 +29,7 @@ function MainPage() {
     const { getWait, setGetWait } = useWaits();
     const { search, setSearch } = useSearch();
     const { openSnackBar, type, message, setSnackBar, setOpenSnackBar } = useSnackBar();
+    const navigate = useNavigate();
 
     const handleScrollRight = () => {
         if (scrollRef.current) {
@@ -50,7 +52,7 @@ function MainPage() {
     };
 
     const getCategories = async () => {
-        let result = await Fetch(host + `/api/categories?page=${categoryPage}`, 'GET');
+        let result = await Fetch(host + `/api/categories?per_page=15&page=${categoryPage}`, 'GET');
 
         if (result.status === 200) {
             if (categoryPage === 1) {
@@ -138,7 +140,7 @@ function MainPage() {
                                     <Box className='grid grid-cols-4 justify-items-center gap-2 p-5 max-sm:grid-cols-2'>
                                         {
                                             products.map((product, index) =>
-                                                <Box key={index} className="w-1/2 h-60 rounded-xl overflow-hidden shadow-lg relative">
+                                                <Box key={index} className="w-1/2 h-60 rounded-xl overflow-hidden shadow-lg relative cursor-pointer" onClick={() => navigate(`/product/${product.id}`)}>
                                                     <Box className='absolute top-0 right-0 bg-purple-500 p-2 rounded-es-lg cursor-pointer' onClick={() => addRemoveFromFavorite(product)}>
                                                         {
                                                             product.is_favorite ?
