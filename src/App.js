@@ -16,6 +16,7 @@ import { messaging } from './firebase';
 import CheckLogin from './services/CheckLogin';
 import Header from './components/Header';
 import FavoriteRoutes from './routes/FavoriteRoutes';
+import CartRoutes from './routes/CartRoutes';
 
 function App() {
   const { language, host } = useConstants();
@@ -90,6 +91,11 @@ function App() {
               }
               {
                 FavoriteRoutes().map((route, index) =>
+                  <Route key={index} path={route.path} element={<AuthProvider><Header />{route.element}</AuthProvider>} />
+                )
+              }
+              {
+                CartRoutes().map((route, index) =>
                   <Route key={index} path={route.path} element={<AuthProvider><Header />{route.element}</AuthProvider>} />
                 )
               }

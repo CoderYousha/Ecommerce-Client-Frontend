@@ -164,6 +164,7 @@ function Translation() {
             home: "Main Page",
             add_cart: "Add to Cart",
             added_success: "Added Successfully",
+            ordering: "Ordering",
         },
         ar: {
             procedures: "الإجراءات",
@@ -331,6 +332,7 @@ function Translation() {
             home: "الصفحة الرئيسية",
             add_cart: "إضافة إلى السلة",
             added_success: "تمت الإضافة بنجاح",
+            ordering: "طلب",
         }
     };
 }

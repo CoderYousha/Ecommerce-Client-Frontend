@@ -42,7 +42,7 @@ function Header({ setSearch, searchInput = false }) {
                                 <PersonOutlinedIcon fontSize="medium" className="!text-purple-500" />
                                 <Typography variant="body1" className="text-purple-500 !ml-1" onClick={() => navigate('/profile')}>{profile.full_name}</Typography>
                             </Box>
-                            <Box className='flex items-center cursor-pointer'>
+                            <Box className='flex items-center cursor-pointer' onClick={() => navigate('/cart')}>
                                 <ShoppingCartOutlinedIcon className="!text-purple-500" />
                                 <Typography variant="body2" className="text-purple-500 !ml-1"><FormattedMessage id="cart" /></Typography>
                             </Box>
@@ -66,10 +66,13 @@ function Header({ setSearch, searchInput = false }) {
                     </Box>
                     <Box className="hidden justify-between items-center w-full px-10 py-5 max-sm:flex">
                         <SwipeableTemporaryDrawer />
-                        <Box className='flex items-center w-4/5 relative'>
-                            <input className="w-full py-3 indent-11 rounded-lg bg-purple-100 outline-none" placeholder={intl.formatMessage({ id: "search_product" })} />
-                            <SearchOutlinedIcon className="absolute left-3 top-1/2 -translate-y-1/2 !text-purple-700" />
-                        </Box>
+                        {
+                            searchInput &&
+                            <Box className='flex items-center w-4/5 relative'>
+                                <input className="w-full py-3 indent-11 rounded-lg bg-purple-100 outline-none" placeholder={intl.formatMessage({ id: "search_product" })} />
+                                <SearchOutlinedIcon className="absolute left-3 top-1/2 -translate-y-1/2 !text-purple-700" />
+                            </Box>
+                        }
                     </Box>
                     <Divider />
                 </Box>
