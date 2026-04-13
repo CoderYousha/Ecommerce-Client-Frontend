@@ -165,6 +165,10 @@ function Translation() {
             add_cart: "Add to Cart",
             added_success: "Added Successfully",
             ordering: "Ordering",
+            add_location: "Add New Location",
+            update_location: "Update Location",
+            delete_location: "Delete Location",
+            delete_location_description: "Are you sure that you want delete this location?",
         },
         ar: {
             procedures: "الإجراءات",
@@ -333,6 +337,10 @@ function Translation() {
             add_cart: "إضافة إلى السلة",
             added_success: "تمت الإضافة بنجاح",
             ordering: "طلب",
+            add_location: "إضافة عنوان جديد",
+            update_location: "تعديل العنوان",
+            delete_location: "حذف العنوان",
+            delete_location_description: "هل أنت متأكد أنك ترغب بحذف هذا العنوان؟",
         }
     };
 }

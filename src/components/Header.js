@@ -46,7 +46,7 @@ function Header({ setSearch, searchInput = false }) {
                                 <ShoppingCartOutlinedIcon className="!text-purple-500" />
                                 <Typography variant="body2" className="text-purple-500 !ml-1"><FormattedMessage id="cart" /></Typography>
                             </Box>
-                            <Box className='flex items-center cursor-pointer'>
+                            <Box className='flex items-center cursor-pointer' onClick={() => navigate('/location')}>
                                 <LocationOnOutlinedIcon className="!text-purple-500" />
                                 <Typography variant="body2" className="text-purple-500 !ml-1"><FormattedMessage id="location" /></Typography>
                             </Box>
