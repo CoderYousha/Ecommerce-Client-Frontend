@@ -150,7 +150,7 @@ function MainPage() {
                                                         }
                                                     </Box>
                                                     <Box className="bg-gray-100">
-                                                        <img src={host + `/${product?.images[0].image}`} className="w-full h-40" />
+                                                        <img src={host + `/${product?.images[0]?.image}`} className="w-full h-40" />
                                                     </Box>
                                                     <Typography className="p-2" variant="body1" fontWeight={800}>{language === 'en' ? product.name_en : product.name_ar}</Typography>
                                                     <Divider />
