@@ -13,6 +13,7 @@ import InboxOutlinedIcon from '@mui/icons-material/InboxOutlined';
 import FavoriteBorderOutlinedIcon from '@mui/icons-material/FavoriteBorderOutlined';
 import { usePopups } from "../hooks/UsePopups";
 import LogoutPopup from "../popup/Logout";
+import Logo from "../images/logo/logo.png";
 
 function Header({ setSearch, searchInput = false }) {
     const { wait, profile } = useContext(AuthContext);
@@ -26,7 +27,8 @@ function Header({ setSearch, searchInput = false }) {
                 !wait &&
                 <Box>
                     <Box className='flex justify-between w-full px-10 py-5 max-sm:hidden'>
-                        <Typography variant="h4" fontWeight={800} className="text-purple-500 cursor-pointer" onClick={() => navigate('/main')}>Ecommerce</Typography>
+                        {/* <Typography variant="h4" fontWeight={800} className="text-purple-500 cursor-pointer" onClick={() => navigate('/main')}>Ecommerce</Typography> */}
+                        <img src={Logo} className="h-20 cursor-pointer" onClick={() => navigate('/main')}/>
                         <Box className='flex justify-between w-4/5'>
                             <Box className='flex items-center w-2/5 relative'>
                                 {
@@ -34,7 +36,6 @@ function Header({ setSearch, searchInput = false }) {
                                     <>
                                         <input onChange={(e) => setSearch(e.target.value)} className="w-full py-3 indent-11 rounded-lg bg-purple-100 outline-none" placeholder={intl.formatMessage({ id: "search_product" })} />
                                         <SearchOutlinedIcon className="absolute left-3 top-1/2 -translate-y-1/2 !text-purple-700" />
-
                                     </>
                                 }
                             </Box>

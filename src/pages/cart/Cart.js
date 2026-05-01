@@ -10,10 +10,13 @@ import SnackbarAlert from "../../components/SnackBar";
 import useSnackBar from "../../hooks/UseSnackBar";
 import { FormattedMessage } from "react-intl";
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
+import Ordering from "../../popup/Ordering";
+import { usePopups } from "../../hooks/UsePopups";
 
 function Cart() {
     const { wait } = useContext(AuthContext);
     const { host, language } = useConstants();
+    const { setPopup } = usePopups();
     const [carts, setCarts] = useState([]);
     const { getWait, setGetWait } = useWaits();
     const { openSnackBar, type, message, setSnackBar, setOpenSnackBar } = useSnackBar();
@@ -99,12 +102,18 @@ function Cart() {
                                         )
                                     }
                                     <Box className="mt-10 flex justify-center">
-                                        <Button variant="contained" className="!bg-purple-500 w-1/3"><FormattedMessage id="ordering" /></Button>
+                                        <Button disabled={carts.length === 0} variant="contained" className="!bg-purple-500 w-1/3" onClick={() => setPopup('ordering', 'flex')}><FormattedMessage id="ordering" /></Button>
                                     </Box>
                                 </Box>
                         }
                     </>
             }
+
+            {/* Add New Location Popup */}
+            <Box id="ordering" sx={{ right: language === 'en' && '0' }} className="w-full h-screen fixed top-0 bg-gray-200 bg-opacity-5 hidden justify-center items-center">
+                <Ordering setCarts={setCarts} carts={carts} onClickCancel={() => setPopup('ordering', 'none')} setSnackBar={setSnackBar} />
+            </Box>
+
             {/* Snackbar Alert */}
             <SnackbarAlert open={openSnackBar} message={message} severity={type} onClose={() => setOpenSnackBar(false)} />
         </>

@@ -169,6 +169,7 @@ function Translation() {
             update_location: "Update Location",
             delete_location: "Delete Location",
             delete_location_description: "Are you sure that you want delete this location?",
+            ordered_success: "Ordered Successfully",
         },
         ar: {
             procedures: "الإجراءات",
@@ -341,6 +342,7 @@ function Translation() {
             update_location: "تعديل العنوان",
             delete_location: "حذف العنوان",
             delete_location_description: "هل أنت متأكد أنك ترغب بحذف هذا العنوان؟",
+            ordered_success: "تم الطلب بنجاح",
         }
     };
 }
