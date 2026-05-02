@@ -109,7 +109,7 @@ function Cart() {
                     </>
             }
 
-            {/* Add New Location Popup */}
+            {/* Ordering Popup */}
             <Box id="ordering" sx={{ right: language === 'en' && '0' }} className="w-full h-screen fixed top-0 bg-gray-200 bg-opacity-5 hidden justify-center items-center">
                 <Ordering setCarts={setCarts} carts={carts} onClickCancel={() => setPopup('ordering', 'none')} setSnackBar={setSnackBar} />
             </Box>

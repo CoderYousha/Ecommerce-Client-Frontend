@@ -51,7 +51,7 @@ function Header({ setSearch, searchInput = false }) {
                                 <LocationOnOutlinedIcon className="!text-purple-500" />
                                 <Typography variant="body2" className="text-purple-500 !ml-1"><FormattedMessage id="location" /></Typography>
                             </Box>
-                            <Box className='flex items-center cursor-pointer'>
+                            <Box className='flex items-center cursor-pointer' onClick={() => navigate('/orders')}>
                                 <InboxOutlinedIcon className="!text-purple-500" />
                                 <Typography variant="body2" className="text-purple-500 !ml-1"><FormattedMessage id="orders" /></Typography>
                             </Box>

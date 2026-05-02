@@ -17,6 +17,7 @@ import Header from './components/Header';
 import FavoriteRoutes from './routes/FavoriteRoutes';
 import CartRoutes from './routes/CartRoutes';
 import LocationRoutes from './routes/LocationRoutes';
+import OrderRoutes from './routes/OrderRoutes';
 
 function App() {
   const { language, host } = useConstants();
@@ -105,6 +106,11 @@ function App() {
               }
               {
                 LocationRoutes().map((route, index) =>
+                  <Route key={index} path={route.path} element={<AuthProvider><Header />{route.element}</AuthProvider>} />
+                )
+              }
+              {
+                OrderRoutes().map((route, index) =>
                   <Route key={index} path={route.path} element={<AuthProvider><Header />{route.element}</AuthProvider>} />
                 )
               }

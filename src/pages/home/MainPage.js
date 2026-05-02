@@ -160,7 +160,7 @@ function MainPage() {
                                         }
                                     </Box>
                                     <Stack className="!flex !justify-center text-center">
-                                        <Pagination className="w-fit mx-auto" count={productTotalPages} onChange={(e, page) => alert(page)} color="secondary" />
+                                        <Pagination className="w-fit mx-auto" count={productTotalPages} onChange={(e, page) => setProductPage(page)} color="secondary" />
                                     </Stack>
                                 </Box>
                         }
