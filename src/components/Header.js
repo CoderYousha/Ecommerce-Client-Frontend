@@ -14,6 +14,7 @@ import FavoriteBorderOutlinedIcon from '@mui/icons-material/FavoriteBorderOutlin
 import { usePopups } from "../hooks/UsePopups";
 import LogoutPopup from "../popup/Logout";
 import Logo from "../images/logo/logo.png";
+import CampaignOutlinedIcon from '@mui/icons-material/CampaignOutlined';
 
 function Header({ setSearch, searchInput = false }) {
     const { wait, profile } = useContext(AuthContext);
@@ -42,6 +43,10 @@ function Header({ setSearch, searchInput = false }) {
                             <Box className='flex items-center cursor-pointer'>
                                 <PersonOutlinedIcon fontSize="medium" className="!text-purple-500" />
                                 <Typography variant="body1" className="text-purple-500 !ml-1" onClick={() => navigate('/profile')}>{profile.full_name}</Typography>
+                            </Box>
+                            <Box className='flex items-center cursor-pointer'>
+                                <CampaignOutlinedIcon fontSize="medium" className="!text-purple-500" />
+                                <Typography variant="body1" className="text-purple-500 !ml-1" onClick={() => navigate('/banners')}><FormattedMessage id="banners"/></Typography>
                             </Box>
                             <Box className='flex items-center cursor-pointer' onClick={() => navigate('/cart')}>
                                 <ShoppingCartOutlinedIcon className="!text-purple-500" />

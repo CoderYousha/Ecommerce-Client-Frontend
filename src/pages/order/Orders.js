@@ -7,6 +7,7 @@ import Fetch from "../../services/Fetch";
 import { usePagination } from "../../hooks/UsePagination";
 import MediaCard from "../../components/Card";
 import { FormattedMessage } from "react-intl";
+import { useNavigate } from "react-router-dom";
 
 function Orders() {
     const { language, host } = useConstants();
@@ -14,6 +15,7 @@ function Orders() {
     const { getWait, setGetWait } = useWaits();
     const [orders, setOrders] = useState([]);
     const { page, setPage, currentPage, setCurrentPage, totalPages, setTotalPages } = usePagination();
+    const navigate = useNavigate();
 
     const getOrders = async () => {
         let result = await Fetch(host + `/api/orders?user_id=${profile.id}&page=${currentPage}`, 'GET');
@@ -25,6 +27,16 @@ function Orders() {
         }
 
         setGetWait(false);
+    }
+
+    const calculatePrice = (items) => {
+        let price = 0;
+
+        items.forEach(item => {
+            price += item.total_price;
+        });
+
+        return price;
     }
 
     useEffect(() => {
@@ -58,11 +70,14 @@ function Orders() {
                                                         <Box>
                                                             <Box><FormattedMessage id="order_status" />: <FormattedMessage id={order.status} /></Box>
                                                             <Box><FormattedMessage id="payment_status" />: <FormattedMessage id={order.payment_status} /></Box>
+                                                            <Box><FormattedMessage id="location" />: {order.location.city + ', ' + order.location.street + ', ' + order.location.building}</Box>
                                                         </Box>
                                                     }
                                                     btn1Name={<FormattedMessage id="view_details" />}
                                                     btn2Name={<FormattedMessage id="cancel" />}
                                                     btn2Disable={order.status == 'canceled'}
+                                                    subTitle={calculatePrice(order.items) + '$'}
+                                                    onClickBtn1={() => navigate('/orders/' + order.id)}
                                                 />
                                             )
                                         }

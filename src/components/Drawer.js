@@ -20,6 +20,7 @@ import { useIntl } from 'react-intl';
 import LogoutPopup from '../popup/Logout';
 import { usePopups } from '../hooks/UsePopups';
 import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
+import CampaignOutlinedIcon from '@mui/icons-material/CampaignOutlined';
 
 export default function SwipeableTemporaryDrawer() {
      const navigate = useNavigate();
@@ -56,6 +57,11 @@ export default function SwipeableTemporaryDrawer() {
                "text": "favorite",
                "icon": <FavoriteBorderOutlinedIcon className='text-purple-500' icon={faLock} />,
                "path": "/favorite"
+          },
+          {
+               "text": "banners",
+               "icon": <CampaignOutlinedIcon className='text-purple-500' icon={faLock} />,
+               "path": "/banners"
           },
      ];
 

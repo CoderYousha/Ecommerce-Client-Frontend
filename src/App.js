@@ -18,6 +18,7 @@ import FavoriteRoutes from './routes/FavoriteRoutes';
 import CartRoutes from './routes/CartRoutes';
 import LocationRoutes from './routes/LocationRoutes';
 import OrderRoutes from './routes/OrderRoutes';
+import BannerRoutes from './routes/BannerRoutes';
 
 function App() {
   const { language, host } = useConstants();
@@ -111,6 +112,11 @@ function App() {
               }
               {
                 OrderRoutes().map((route, index) =>
+                  <Route key={index} path={route.path} element={<AuthProvider><Header />{route.element}</AuthProvider>} />
+                )
+              }
+              {
+                BannerRoutes().map((route, index) =>
                   <Route key={index} path={route.path} element={<AuthProvider><Header />{route.element}</AuthProvider>} />
                 )
               }

@@ -154,7 +154,7 @@ function MainPage() {
                                                     </Box>
                                                     <Typography className="p-2" variant="body1" fontWeight={800}>{language === 'en' ? product.name_en : product.name_ar}</Typography>
                                                     <Divider />
-                                                    <Typography className="p-2" variant="body2" fontWeight={800} color="success">{product.price}</Typography>
+                                                    <Typography className="p-2" variant="body2" fontWeight={800} color="success">{product.price}$</Typography>
                                                 </Box>
                                             )
                                         }

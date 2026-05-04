@@ -1,3 +1,4 @@
+import OrderDetails from "../pages/order/OrderDetails";
 import Orders from "../pages/order/Orders";
 
 function OrderRoutes (){
@@ -5,7 +6,11 @@ function OrderRoutes (){
         {
             path: "/orders",
             element: <Orders />,
-        }
+        },
+        {
+            path: "/orders/:id",
+            element: <OrderDetails />,
+        },
     ];
 }
 
