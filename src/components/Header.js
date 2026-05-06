@@ -3,7 +3,7 @@ import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined';
 import { FormattedMessage, useIntl } from "react-intl";
 import PersonOutlinedIcon from '@mui/icons-material/PersonOutlined';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import AuthContext from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
@@ -15,12 +15,22 @@ import { usePopups } from "../hooks/UsePopups";
 import LogoutPopup from "../popup/Logout";
 import Logo from "../images/logo/logo.png";
 import CampaignOutlinedIcon from '@mui/icons-material/CampaignOutlined';
+import NotificationsNoneOutlinedIcon from '@mui/icons-material/NotificationsNoneOutlined';
+import { onMessageListener } from "../firebase";
 
-function Header({ setSearch, searchInput = false }) {
+function Header({ setSearch, searchInput = false}) {
     const { wait, profile } = useContext(AuthContext);
     const intl = useIntl();
     const navigate = useNavigate();
     const { setPopup } = usePopups();
+    const [isNotify, setIsNotify] = useState(false);
+
+    useEffect(() => {
+        onMessageListener().then(payload => {
+            setIsNotify(true);
+            // setNotifications(prev => [...prev, payload.notification]);
+        });
+    }, [onMessageListener()]);
 
     return (
         <>
@@ -29,9 +39,9 @@ function Header({ setSearch, searchInput = false }) {
                 <Box>
                     <Box className='flex justify-between w-full px-10 py-5 max-sm:hidden'>
                         {/* <Typography variant="h4" fontWeight={800} className="text-purple-500 cursor-pointer" onClick={() => navigate('/main')}>Ecommerce</Typography> */}
-                        <img src={Logo} className="h-20 cursor-pointer" onClick={() => navigate('/main')}/>
+                        <img src={Logo} className="h-20 cursor-pointer" onClick={() => navigate('/main')} />
                         <Box className='flex justify-between w-4/5'>
-                            <Box className='flex items-center w-2/5 relative'>
+                            <Box className='flex items-center w-2/6 relative'>
                                 {
                                     searchInput &&
                                     <>
@@ -44,9 +54,17 @@ function Header({ setSearch, searchInput = false }) {
                                 <PersonOutlinedIcon fontSize="medium" className="!text-purple-500" />
                                 <Typography variant="body1" className="text-purple-500 !ml-1" onClick={() => navigate('/profile')}>{profile.full_name}</Typography>
                             </Box>
+                            <Box className='flex items-center cursor-pointer relative'>
+                                {
+                                    isNotify &&
+                                    <Box className='bg-purple-500 w-2 h-2 rounded-full absolute left-3 top-8'></Box>
+                                }
+                                <NotificationsNoneOutlinedIcon fontSize="medium" className="!text-purple-500" />
+                                <Typography variant="body1" className="text-purple-500 !ml-1" onClick={() => {setIsNotify(false); navigate('/notifications')}}><FormattedMessage id="notifications" /></Typography>
+                            </Box>
                             <Box className='flex items-center cursor-pointer'>
                                 <CampaignOutlinedIcon fontSize="medium" className="!text-purple-500" />
-                                <Typography variant="body1" className="text-purple-500 !ml-1" onClick={() => navigate('/banners')}><FormattedMessage id="banners"/></Typography>
+                                <Typography variant="body1" className="text-purple-500 !ml-1" onClick={() => navigate('/banners')}><FormattedMessage id="banners" /></Typography>
                             </Box>
                             <Box className='flex items-center cursor-pointer' onClick={() => navigate('/cart')}>
                                 <ShoppingCartOutlinedIcon className="!text-purple-500" />

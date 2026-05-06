@@ -141,7 +141,7 @@ function MainPage() {
                                         {
                                             products.map((product, index) =>
                                                 <Box key={index} className="w-1/2 h-60 rounded-xl overflow-hidden shadow-lg relative cursor-pointer" onClick={() => navigate(`/product/${product.id}`)}>
-                                                    <Box className='absolute top-0 right-0 bg-purple-500 p-2 rounded-es-lg cursor-pointer' onClick={() => addRemoveFromFavorite(product)}>
+                                                    <Box className='absolute top-0 right-0 bg-purple-500 p-2 rounded-es-lg cursor-pointer' onClick={(e) => {e.stopPropagation(); addRemoveFromFavorite(product)}}>
                                                         {
                                                             product.is_favorite ?
                                                                 <FavoriteOutlinedIcon className="text-white" />

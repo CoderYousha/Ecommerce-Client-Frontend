@@ -19,12 +19,14 @@ import CartRoutes from './routes/CartRoutes';
 import LocationRoutes from './routes/LocationRoutes';
 import OrderRoutes from './routes/OrderRoutes';
 import BannerRoutes from './routes/BannerRoutes';
+import NotificationRoutes from './routes/NotificationRoutes';
 
 function App() {
   const { language, host } = useConstants();
   const theme = useTheme();
   const messages = Translation();
   const [notifications, setNotifications] = useState([]);
+  const [isNotify, setIsNotify] = useState(false);
 
   useEffect(() => {
     const checkLogin = async () => {
@@ -68,11 +70,12 @@ function App() {
     }
   }, []);
 
-  useEffect(() => {
-    onMessageListener().then(payload => {
-      setNotifications(prev => [...prev, payload.notification]);
-    });
-  }, [onMessageListener()]);
+  // useEffect(() => {
+  //   onMessageListener().then(payload => {
+  //     setIsNotify(true);
+  //     // setNotifications(prev => [...prev, payload.notification]);
+  //   });
+  // }, [onMessageListener()]);
 
   return (
     <main>
@@ -117,6 +120,11 @@ function App() {
               }
               {
                 BannerRoutes().map((route, index) =>
+                  <Route key={index} path={route.path} element={<AuthProvider><Header />{route.element}</AuthProvider>} />
+                )
+              }
+              {
+                NotificationRoutes().map((route, index) =>
                   <Route key={index} path={route.path} element={<AuthProvider><Header />{route.element}</AuthProvider>} />
                 )
               }

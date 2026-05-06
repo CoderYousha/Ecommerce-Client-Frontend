@@ -21,6 +21,7 @@ import LogoutPopup from '../popup/Logout';
 import { usePopups } from '../hooks/UsePopups';
 import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
 import CampaignOutlinedIcon from '@mui/icons-material/CampaignOutlined';
+import NotificationsNoneOutlinedIcon from '@mui/icons-material/NotificationsNoneOutlined';
 
 export default function SwipeableTemporaryDrawer() {
      const navigate = useNavigate();
@@ -62,6 +63,11 @@ export default function SwipeableTemporaryDrawer() {
                "text": "banners",
                "icon": <CampaignOutlinedIcon className='text-purple-500' icon={faLock} />,
                "path": "/banners"
+          },
+          {
+               "text": "notifications",
+               "icon": <NotificationsNoneOutlinedIcon className='text-purple-500' icon={faLock} />,
+               "path": "/notifications"
           },
      ];
 
