@@ -7,6 +7,7 @@ import { Box, CircularProgress, Pagination, Stack, Typography } from "@mui/mater
 import { useNavigate } from "react-router-dom";
 import { usePagination } from "../../hooks/UsePagination";
 import { onMessageListener } from "../../firebase";
+import { FormattedMessage } from "react-intl";
 
 function Notifications() {
     const { host, language } = useConstants();
@@ -31,7 +32,7 @@ function Notifications() {
 
     useEffect(() => {
         getNotifications();
-    }, []);
+    }, [currentPage]);
 
     useEffect(() => {
         onMessageListener().then(payload => {
@@ -59,7 +60,8 @@ function Notifications() {
                                     <Box className='flex flex-col gap-y-3 my-3'>
                                         {
                                             liveNotifications.map((notification, index) =>
-                                                <Box className='bg-white shadow-xl rounded-lg flex items-center gap-x-10 p-5 cursor-pointer' onClick={() => navigate(liveNotificationData[index].link)}>
+                                                <Box className='bg-white shadow-xl rounded-lg flex items-center gap-x-10 p-5 cursor-pointer relative' onClick={() => navigate(liveNotificationData[index].link)}>
+                                                    <Typography variant="body1" className="absolute right-2 top-1 text-gray-500"><FormattedMessage id="now"/></Typography>
                                                     <Box className='flex items-center gap-x-2'>
                                                         <Box className='w-10 h-10 flex justify-center items-center text-lg font-bold rounded-full bg-gray-400 text-white'>{notification.title.charAt(0)}</Box>
                                                         <Typography variant="h6">{notification.title}</Typography>
@@ -72,7 +74,8 @@ function Notifications() {
                                     <Box className='flex flex-col gap-y-3'>
                                         {
                                             notifications.map((notification, index) =>
-                                                <Box className='bg-white shadow-xl rounded-lg flex items-center gap-x-10 p-5 cursor-pointer' onClick={() => navigate(notification.link)}>
+                                                <Box className='bg-white shadow-xl rounded-lg flex items-center gap-x-10 p-5 cursor-pointer relative' onClick={() => navigate(notification.link)}>
+                                                    <Typography variant="body1" className="absolute right-2 top-1 text-gray-500">{notification.created_at}</Typography>
                                                     <Box className='flex items-center gap-x-2'>
                                                         <Box className='w-10 h-10 flex justify-center items-center text-lg font-bold rounded-full bg-gray-400 text-white'>{notification.name_en.charAt(0)}</Box>
                                                         <Typography variant="h6">{language === 'en' ? notification.name_en : notification.name_ar}</Typography>

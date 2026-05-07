@@ -173,6 +173,7 @@ function Translation() {
             order_status: "Order Status",
             from: "From",
             to: "To",
+            now: "Now",
         },
         ar: {
             procedures: "الإجراءات",
@@ -349,6 +350,7 @@ function Translation() {
             order_status: "حالة الطلب",
             from: "من",
             to: "إلى",
+            now: "الآن",
         }
     };
 }
